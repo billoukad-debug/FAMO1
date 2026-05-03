@@ -1,0 +1,36 @@
+✅ Code pushed! Maintenant Replit:                                            
+                                                                                
+  1. Va sur https://replit.com                                                  
+                                                                                
+  2. Crée un nouveau Replit:                                                    
+  - Click + Create                                                              
+  - Import from GitHub                                                          
+  - Select: billoukad-debug/famo                                                
+                                                                                
+  3. Configure:                                                                 
+  - Runtime: Node.js                                                            
+  - Replit détecte .replit automatiquement ✓                                    
+                                                                                
+  4. .env setup dans Replit:                                                    
+  ADMIN_USERNAME=mohsen                                                         
+  ADMIN_PASSWORD=change_me_strong_password                                      
+  PORT=4000                                                                     
+  DATABASE_URL=postgresql://postgres:postgres@localhost:5432/oceanops
+  ALLOWED_ORIGINS=http://localhost:5173                                         
+  NODE_ENV=development                                                          
+                                                                                
+  5. Run:                                                                       
+  pnpm install                                                                  
+  pnpm run dev                                              
+              
+  6. Custom domain:
+  - Replit donne un domaine gratuit *.replit.dev                                
+  - Optionnel: ajoute ton domaine custom                                        
+                                                                                
+  Besoin d'aide pour Replit? 🚀                                                 
+                                                                                
+✻ Sautéed for 11s                     
+                                                                                
+※ recap: Phase A is running locally with frontend on 5173 and API on 4000, code 
+  pushed to GitHub. Import the repo into Replit.com next to deploy free. 
+  (disable recaps in /config)  

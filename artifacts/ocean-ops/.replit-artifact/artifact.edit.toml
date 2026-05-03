@@ -1,0 +1,20 @@
+kind = "web"
+previewPath = "/"
+title = "Ocean Ops"
+version = "1.0.0"
+
+[[services]]
+localPort = 8080
+name = "web"
+paths = ["/"]
+
+[services.env]
+PORT = "8080"
+BASE_PATH = "/"
+
+[services.development]
+run = "pnpm --filter @workspace/ocean-ops run dev"
+
+[services.production]
+build = "pnpm --filter @workspace/ocean-ops run build"
+serve = "static"
