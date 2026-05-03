@@ -3,7 +3,7 @@
 
 export const ORDER_STATUSES = [
   "confirmed",
-  "prepared",
+  "preparing",
   "packed",
   "out_for_delivery",
   "delivered",
@@ -15,7 +15,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const ORDER_STEPPER: ReadonlyArray<OrderStatus> = [
   "confirmed",
-  "prepared",
+  "preparing",
   "packed",
   "out_for_delivery",
   "delivered",
@@ -23,8 +23,8 @@ export const ORDER_STEPPER: ReadonlyArray<OrderStatus> = [
 ];
 
 const NEXT: Record<OrderStatus, ReadonlyArray<OrderStatus>> = {
-  confirmed: ["prepared", "cancelled"],
-  prepared: ["packed", "cancelled"],
+  confirmed: ["preparing", "cancelled"],
+  preparing: ["packed", "cancelled"],
   packed: ["out_for_delivery", "cancelled"],
   out_for_delivery: ["delivered", "cancelled"],
   delivered: ["invoiced"],
