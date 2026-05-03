@@ -1,0 +1,919 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: customers
+  - name: products
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+
+  /customers:
+    get:
+      operationId: listCustomers
+      tags: [customers]
+      summary: List customers
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: language
+          schema: { type: string, enum: [nl, fr, en] }
+        - in: query
+          name: active
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CustomerSummary" }
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CustomerInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CustomerDetail" }
+
+  /customers/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      operationId: getCustomer
+      tags: [customers]
+      summary: Get customer with addresses and contacts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CustomerDetail" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateCustomer
+      tags: [customers]
+      summary: Update customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CustomerInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CustomerDetail" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteCustomer
+      tags: [customers]
+      summary: Delete customer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /customers/{id}/addresses:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    post:
+      operationId: createCustomerAddress
+      tags: [customers]
+      summary: Add address to customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AddressInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Address" }
+
+  /addresses/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    put:
+      operationId: updateAddress
+      tags: [customers]
+      summary: Update address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AddressInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Address" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteAddress
+      tags: [customers]
+      summary: Delete address
+      responses:
+        "204":
+          description: Deleted
+
+  /customers/{id}/contacts:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    post:
+      operationId: createCustomerContact
+      tags: [customers]
+      summary: Add contact to customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ContactInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Contact" }
+
+  /contacts/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    put:
+      operationId: updateContact
+      tags: [customers]
+      summary: Update contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ContactInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Contact" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteContact
+      tags: [customers]
+      summary: Delete contact
+      responses:
+        "204":
+          description: Deleted
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List products
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: available
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Product" }
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+
+  /products/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete product
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: List orders
+      parameters:
+        - in: query
+          name: customerId
+          schema: { type: integer }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: deliveryDate
+          schema: { type: string }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/OrderSummary" }
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OrderInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+
+  /orders/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get order detail
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderDetail" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteOrder
+      tags: [orders]
+      summary: Delete draft order
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /orders/{id}/status:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    put:
+      operationId: updateOrderStatus
+      tags: [orders]
+      summary: Update order status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StatusUpdateInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderSummary" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /customers/{id}/prices:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      operationId: getCustomerPrices
+      tags: [customers]
+      summary: Get customer-specific prices
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CustomerPrice" }
+    put:
+      operationId: upsertCustomerPrices
+      tags: [customers]
+      summary: Upsert customer prices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CustomerPriceListInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CustomerPrice" }
+
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [invoices]
+      summary: List invoices
+      parameters:
+        - in: query
+          name: customerId
+          schema: { type: integer }
+        - in: query
+          name: status
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/InvoiceSummary" }
+    post:
+      operationId: createInvoice
+      tags: [invoices]
+      summary: Generate invoice from delivered order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InvoiceInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+
+  /invoices/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      operationId: getInvoice
+      tags: [invoices]
+      summary: Get invoice detail
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceDetail" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /invoices/{id}/status:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    put:
+      operationId: updateInvoiceStatus
+      tags: [invoices]
+      summary: Update invoice status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StatusUpdateInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InvoiceSummary" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /tracking/{token}:
+    parameters:
+      - in: path
+        name: token
+        required: true
+        schema: { type: string }
+    get:
+      operationId: getTracking
+      tags: [tracking]
+      summary: Public order tracking
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TrackingInfo" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+
+    ApiError:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+
+    CustomerInput:
+      type: object
+      required: [companyName, preferredLanguage]
+      properties:
+        companyName: { type: string, minLength: 1 }
+        vatNumber: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        preferredLanguage: { type: string, enum: [nl, fr, en] }
+        paymentTerms: { type: string, nullable: true }
+        internalNotes: { type: string, nullable: true }
+        defaultDeliveryDays:
+          type: array
+          nullable: true
+          items: { type: string, enum: [mon, tue, wed, thu, fri, sat, sun] }
+        active: { type: boolean }
+
+    CustomerSummary:
+      type: object
+      required:
+        - id
+        - companyName
+        - preferredLanguage
+        - active
+        - addressCount
+        - contactCount
+      properties:
+        id: { type: integer }
+        companyName: { type: string }
+        vatNumber: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        preferredLanguage: { type: string }
+        paymentTerms: { type: string, nullable: true }
+        defaultDeliveryDays:
+          type: array
+          nullable: true
+          items: { type: string }
+        active: { type: boolean }
+        primaryCity: { type: string, nullable: true }
+        addressCount: { type: integer }
+        contactCount: { type: integer }
+
+    CustomerDetail:
+      type: object
+      required:
+        - id
+        - companyName
+        - preferredLanguage
+        - active
+        - createdAt
+        - updatedAt
+        - addresses
+        - contacts
+      properties:
+        id: { type: integer }
+        companyName: { type: string }
+        vatNumber: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        preferredLanguage: { type: string }
+        paymentTerms: { type: string, nullable: true }
+        internalNotes: { type: string, nullable: true }
+        defaultDeliveryDays:
+          type: array
+          nullable: true
+          items: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        addresses:
+          type: array
+          items: { $ref: "#/components/schemas/Address" }
+        contacts:
+          type: array
+          items: { $ref: "#/components/schemas/Contact" }
+
+    AddressInput:
+      type: object
+      required: [kind, line1, postalCode, city]
+      properties:
+        label: { type: string, nullable: true }
+        kind: { type: string, enum: [billing, delivery] }
+        line1: { type: string, minLength: 1 }
+        line2: { type: string, nullable: true }
+        postalCode: { type: string, minLength: 1 }
+        city: { type: string, minLength: 1 }
+        country: { type: string }
+        isDefault: { type: boolean }
+
+    Address:
+      type: object
+      required: [id, customerId, kind, line1, postalCode, city, country, isDefault]
+      properties:
+        id: { type: integer }
+        customerId: { type: integer }
+        label: { type: string, nullable: true }
+        kind: { type: string }
+        line1: { type: string }
+        line2: { type: string, nullable: true }
+        postalCode: { type: string }
+        city: { type: string }
+        country: { type: string }
+        isDefault: { type: boolean }
+
+    ContactInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }
+        role: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        isMain: { type: boolean }
+
+    Contact:
+      type: object
+      required: [id, customerId, name, isMain]
+      properties:
+        id: { type: integer }
+        customerId: { type: integer }
+        name: { type: string }
+        role: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        phone: { type: string, nullable: true }
+        isMain: { type: boolean }
+
+    ProductInput:
+      type: object
+      required: [sku, nameNl, nameFr, nameEn, unitType, pricePerKg, vatRate]
+      properties:
+        sku: { type: string, minLength: 1 }
+        nameNl: { type: string, minLength: 1 }
+        nameFr: { type: string, minLength: 1 }
+        nameEn: { type: string, minLength: 1 }
+        latinName: { type: string, nullable: true }
+        category:
+          type: string
+          nullable: true
+          enum: [fish, shellfish, crustacean, cephalopod, smoked, other]
+        unitType: { type: string, enum: [kg, piece, box, crate] }
+        pricePerKg: { type: string, description: Decimal as string }
+        standardBoxWeightKg: { type: string, nullable: true, description: Decimal as string }
+        origin: { type: string, nullable: true }
+        faoArea: { type: string, nullable: true }
+        certifications:
+          type: array
+          nullable: true
+          items: { type: string }
+        vatRate: { type: string, description: Decimal as string }
+        available: { type: boolean }
+        internalNotes: { type: string, nullable: true }
+
+    Product:
+      type: object
+      required:
+        - id
+        - sku
+        - nameNl
+        - nameFr
+        - nameEn
+        - unitType
+        - pricePerKg
+        - vatRate
+        - available
+        - createdAt
+        - updatedAt
+      properties:
+        id: { type: integer }
+        sku: { type: string }
+        nameNl: { type: string }
+        nameFr: { type: string }
+        nameEn: { type: string }
+        latinName: { type: string, nullable: true }
+        category: { type: string, nullable: true }
+        unitType: { type: string }
+        pricePerKg: { type: string }
+        standardBoxWeightKg: { type: string, nullable: true }
+        origin: { type: string, nullable: true }
+        faoArea: { type: string, nullable: true }
+        certifications:
+          type: array
+          nullable: true
+          items: { type: string }
+        vatRate: { type: string }
+        available: { type: boolean }
+        internalNotes: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    StatusUpdateInput:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+        note: { type: string, nullable: true }
+
+    OrderItemInput:
+      type: object
+      required: [productId, orderedQuantity, pricePerKg]
+      properties:
+        productId: { type: integer }
+        orderedQuantity: { type: string }
+        pricePerKg: { type: string }
+        itemNotes: { type: string, nullable: true }
+
+    OrderInput:
+      type: object
+      required: [customerId, deliveryAddressId, requestedDeliveryDate, items]
+      properties:
+        customerId: { type: integer }
+        deliveryAddressId: { type: integer }
+        requestedDeliveryDate: { type: string }
+        orderNotes: { type: string, nullable: true }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/OrderItemInput" }
+
+    OrderItemDetail:
+      type: object
+      required: [id, orderId, productId, productNameSnapshot, unitType, orderedQuantity, estimatedWeightKg, pricePerKg, vatRate, estimatedLineTotalExclVat]
+      properties:
+        id: { type: integer }
+        orderId: { type: integer }
+        productId: { type: integer }
+        productNameSnapshot: { type: string }
+        unitType: { type: string }
+        orderedQuantity: { type: string }
+        estimatedWeightKg: { type: string }
+        actualWeightKg: { type: string, nullable: true }
+        pricePerKg: { type: string }
+        vatRate: { type: string }
+        estimatedLineTotalExclVat: { type: string }
+        actualLineTotalExclVat: { type: string, nullable: true }
+        itemNotes: { type: string, nullable: true }
+
+    OrderSummary:
+      type: object
+      required: [id, orderNumber, customerId, customerName, status, requestedDeliveryDate, estimatedTotalExclVat, estimatedTotalInclVat, createdAt]
+      properties:
+        id: { type: integer }
+        orderNumber: { type: string }
+        customerId: { type: integer }
+        customerName: { type: string }
+        deliveryAddressId: { type: integer }
+        deliveryCity: { type: string, nullable: true }
+        status: { type: string }
+        requestedDeliveryDate: { type: string }
+        orderNotes: { type: string, nullable: true }
+        estimatedTotalExclVat: { type: string }
+        estimatedTotalInclVat: { type: string }
+        actualTotalExclVat: { type: string, nullable: true }
+        actualTotalInclVat: { type: string, nullable: true }
+        trackingToken: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    OrderDetail:
+      allOf:
+        - $ref: "#/components/schemas/OrderSummary"
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items: { $ref: "#/components/schemas/OrderItemDetail" }
+
+    CustomerPrice:
+      type: object
+      required: [id, customerId, productId, productNameNl, pricePerKg]
+      properties:
+        id: { type: integer }
+        customerId: { type: integer }
+        productId: { type: integer }
+        productSku: { type: string }
+        productNameNl: { type: string }
+        productNameFr: { type: string }
+        productNameEn: { type: string }
+        catalogPrice: { type: string }
+        pricePerKg: { type: string }
+        notes: { type: string, nullable: true }
+
+    CustomerPriceInput:
+      type: object
+      required: [productId, pricePerKg]
+      properties:
+        productId: { type: integer }
+        pricePerKg: { type: string }
+        notes: { type: string, nullable: true }
+
+    CustomerPriceListInput:
+      type: object
+      required: [prices]
+      properties:
+        prices:
+          type: array
+          items: { $ref: "#/components/schemas/CustomerPriceInput" }
+
+    InvoiceSummary:
+      type: object
+      required: [id, invoiceNumber, orderId, customerId, customerName, status, issueDate, subtotalExclVat, vatTotal, totalInclVat, createdAt]
+      properties:
+        id: { type: integer }
+        invoiceNumber: { type: string }
+        orderId: { type: integer }
+        orderNumber: { type: string }
+        customerId: { type: integer }
+        customerName: { type: string }
+        status: { type: string }
+        issueDate: { type: string }
+        dueDate: { type: string, nullable: true }
+        subtotalExclVat: { type: string }
+        vatTotal: { type: string }
+        totalInclVat: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    InvoiceItemDetail:
+      type: object
+      required: [id, invoiceId, description, quantityKg, pricePerKg, vatRate, lineExclVat, lineVat, lineInclVat]
+      properties:
+        id: { type: integer }
+        invoiceId: { type: integer }
+        description: { type: string }
+        quantityKg: { type: string }
+        pricePerKg: { type: string }
+        vatRate: { type: string }
+        lineExclVat: { type: string }
+        lineVat: { type: string }
+        lineInclVat: { type: string }
+
+    InvoiceDetail:
+      allOf:
+        - $ref: "#/components/schemas/InvoiceSummary"
+        - type: object
+          required: [items, customerVatNumberSnapshot, customerCompanyNameSnapshot, customerAddressSnapshot]
+          properties:
+            customerVatNumberSnapshot: { type: string, nullable: true }
+            customerCompanyNameSnapshot: { type: string }
+            customerAddressSnapshot: { type: string }
+            notes: { type: string, nullable: true }
+            items:
+              type: array
+              items: { $ref: "#/components/schemas/InvoiceItemDetail" }
+
+    InvoiceInput:
+      type: object
+      required: [orderId, issueDate]
+      properties:
+        orderId: { type: integer }
+        issueDate: { type: string }
+        dueDate: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+
+    TrackingInfo:
+      type: object
+      required: [orderNumber, status, requestedDeliveryDate, customerName]
+      properties:
+        orderNumber: { type: string }
+        status: { type: string }
+        requestedDeliveryDate: { type: string }
+        customerName: { type: string }
+        deliveryCity: { type: string, nullable: true }
+        items:
+          type: array
+          items:
+            type: object
+            required: [name, quantity]
+            properties:
+              name: { type: string }
+              quantity: { type: string }
+              unitType: { type: string }

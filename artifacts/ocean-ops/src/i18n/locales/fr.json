@@ -1,0 +1,362 @@
+{
+  "brand": {
+    "name": "FAMO Seafood",
+    "tagline": "Grossiste de produits de la mer à Anvers"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "customers": "Clients",
+    "products": "Produits",
+    "orders": "Commandes",
+    "deliveries": "Livraisons",
+    "invoices": "Factures"
+  },
+  "lang": {
+    "label": "Langue",
+    "nl": "Néerlandais",
+    "fr": "Français",
+    "en": "Anglais",
+    "short": { "nl": "NL", "fr": "FR", "en": "EN" }
+  },
+  "phase": {
+    "label": "Phase 2",
+    "comingSoon": "Disponible dans une phase ultérieure"
+  },
+  "common": {
+    "search": "Rechercher",
+    "new": "Nouveau",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "noResults": "Aucun résultat",
+    "yes": "Oui",
+    "no": "Non",
+    "all": "Tous",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "actions": "Actions",
+    "saving": "Enregistrement…",
+    "deleting": "Suppression…",
+    "required": "Requis",
+    "optional": "Optionnel",
+    "notes": "Notes",
+    "details": "Détails",
+    "createdAt": "Créé",
+    "updatedAt": "Mis à jour",
+    "addNew": "Ajouter",
+    "openMenu": "Ouvrir le menu",
+    "deleteConfirm": "Êtes-vous sûr ? Cette action est irréversible.",
+    "errorTitle": "Une erreur est survenue",
+    "errorBody": "Veuillez réessayer.",
+    "viewAll": "Voir tout"
+  },
+  "footer": {
+    "antwerp": "Construit pour un grossiste anversois",
+    "version": "V1 · operations-first"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "subtitle": "Ce qui demande votre attention",
+    "kpis": {
+      "awaitingConfirmation": "Commandes en attente de confirmation",
+      "todaysDeliveries": "Livraisons du jour",
+      "delayed": "Commandes en retard ou en problème",
+      "invoicesPending": "Factures à générer"
+    },
+    "recent": "Commandes récentes",
+    "quickLinks": "Liens rapides",
+    "empty": "Les données en direct apparaîtront ici dès les premières commandes.",
+    "quickActions": {
+      "newOrder": "Créer rapidement une nouvelle commande",
+      "deliveriesToday": "livraisons aujourd'hui",
+      "checkDeliveries": "Voir les livraisons du jour",
+      "awaitingPayment": "factures en attente de paiement",
+      "allPaid": "Toutes les factures sont payées"
+    }
+  },
+  "customers": {
+    "title": "Clients",
+    "subtitle": "Entreprises, contacts et adresses de livraison",
+    "new": "Nouveau client",
+    "edit": "Modifier le client",
+    "fields": {
+      "companyName": "Nom de l'entreprise",
+      "vatNumber": "Numéro de TVA",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "preferredLanguage": "Langue préférée",
+      "paymentTerms": "Conditions de paiement",
+      "internalNotes": "Notes internes",
+      "defaultDeliveryDays": "Jours de livraison par défaut",
+      "active": "Client actif",
+      "paymentTermsPlaceholder": "Choisir une option",
+      "primaryCity": "Ville"
+    },
+    "table": {
+      "company": "Entreprise",
+      "city": "Ville",
+      "lang": "Langue",
+      "delivery": "Livraison",
+      "contacts": "Contacts",
+      "addresses": "Adresses",
+      "status": "Statut"
+    },
+    "filters": {
+      "language": "Langue",
+      "status": "Statut",
+      "searchPlaceholder": "Rechercher entreprise, e-mail, TVA, téléphone…"
+    },
+    "addresses": {
+      "title": "Adresses",
+      "billing": "Adresse de facturation",
+      "delivery": "Adresses de livraison",
+      "noBilling": "Pas encore d'adresse de facturation.",
+      "noDelivery": "Pas encore d'adresse de livraison.",
+      "addBilling": "Ajouter adresse de facturation",
+      "addDelivery": "Ajouter adresse de livraison",
+      "label": "Libellé",
+      "kind": "Type",
+      "kindBilling": "Facturation",
+      "kindDelivery": "Livraison",
+      "line1": "Adresse ligne 1",
+      "line2": "Adresse ligne 2",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "country": "Pays",
+      "isDefault": "Adresse par défaut"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "none": "Pas encore de contact.",
+      "add": "Ajouter contact",
+      "name": "Nom",
+      "role": "Fonction",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "isMain": "Contact principal"
+    },
+    "paymentOptions": {
+      "direct": "Paiement direct",
+      "days15": "15 jours",
+      "days30": "30 jours"
+    },
+    "orderHistory": {
+      "title": "Historique des commandes",
+      "placeholder": "L'historique apparaîtra ici dès que la saisie de commandes sera construite (Phase 3)."
+    },
+    "deliveryDays": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    }
+  },
+  "products": {
+    "title": "Catalogue produits",
+    "subtitle": "Catalogue multilingue avec origine et zone FAO",
+    "new": "Nouveau produit",
+    "edit": "Modifier le produit",
+    "fields": {
+      "sku": "SKU",
+      "nameNl": "Nom (NL)",
+      "nameFr": "Nom (FR)",
+      "nameEn": "Nom (EN)",
+      "latinName": "Nom latin",
+      "category": "Catégorie",
+      "unitType": "Unité",
+      "pricePerKg": "Prix au kg",
+      "standardBoxWeightKg": "Poids standard caisse (kg)",
+      "origin": "Origine",
+      "faoArea": "Zone FAO",
+      "certifications": "Certifications",
+      "vatRate": "TVA (%)",
+      "available": "Disponible à la commande",
+      "internalNotes": "Notes internes"
+    },
+    "table": {
+      "sku": "SKU",
+      "name": "Nom",
+      "category": "Catégorie",
+      "origin": "Origine",
+      "unit": "Unité",
+      "price": "€/kg",
+      "vat": "TVA",
+      "available": "Disponible"
+    },
+    "filters": {
+      "searchPlaceholder": "Rechercher SKU, nom, nom latin, origine…",
+      "category": "Catégorie",
+      "availability": "Disponibilité",
+      "availableOnly": "Disponibles seulement",
+      "all": "Tous"
+    },
+    "categories": {
+      "fish": "Poissons",
+      "shellfish": "Coquillages",
+      "crustacean": "Crustacés",
+      "cephalopod": "Céphalopodes",
+      "smoked": "Fumés",
+      "other": "Autres"
+    },
+    "units": {
+      "kg": "Kilogramme",
+      "piece": "Pièce",
+      "box": "Boîte",
+      "crate": "Caisse"
+    },
+    "certificationsHelp": "Séparées par virgule, ex. MSC, ASC",
+    "noBoxWeight": "Vendu au poids",
+    "available_yes": "Disponible",
+    "available_no": "Indisponible"
+  },
+  "auth": {
+    "title": "Connexion",
+    "subtitle": "Connectez-vous pour continuer",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "loggingIn": "Connexion…",
+    "logout": "Se déconnecter",
+    "error": "Nom d'utilisateur ou mot de passe incorrect."
+  },
+  "orders": {
+    "title": "Commandes",
+    "subtitle": "Suivre les commandes par client",
+    "new": "Nouvelle commande",
+    "status": {
+      "draft": "Brouillon",
+      "confirmed": "Confirmée",
+      "preparing": "En préparation",
+      "packed": "Emballée",
+      "out_for_delivery": "En livraison",
+      "delivered": "Livrée",
+      "invoiced": "Facturée",
+      "cancelled": "Annulée"
+    },
+    "fields": {
+      "orderNumber": "N° commande",
+      "customer": "Client",
+      "deliveryAddress": "Adresse de livraison",
+      "deliveryDate": "Date de livraison",
+      "deliverySlot": "Créneau de livraison",
+      "notes": "Notes",
+      "total": "Total HTVA",
+      "totalIncl": "Total TVAC"
+    },
+    "actions": {
+      "confirm": "Confirmer",
+      "markDelivered": "Marquer comme livré",
+      "cancel": "Annuler",
+      "generateInvoice": "Créer facture",
+      "reorder": "Recommander"
+    },
+    "filters": {
+      "searchPlaceholder": "Chercher n° commande, client…",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "date": "Date de livraison"
+    },
+    "items": "Produits",
+    "addItem": "Ajouter produit",
+    "selectProduct": "Choisir produit",
+    "quantity": "Quantité",
+    "weight": "Poids (kg)",
+    "price": "Prix/kg",
+    "lineTotal": "Total",
+    "selectCustomer": "Choisir client…",
+    "selectAddress": "Choisir adresse…",
+    "noOrders": "Aucune commande.",
+    "noItems": "Aucun produit ajouté.",
+    "confirmDelete": "Supprimer la commande ?",
+    "trackingLink": "Lien de suivi",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Copié !",
+    "customerPrice": "Prix client",
+    "priceNote": "Choisissez d'abord un client pour déterminer le prix.",
+    "priceReadOnly": "Prix via prix client ou catalogue. Pour modifier, allez sur la fiche client.",
+    "switchToExactTime": "Choisir une heure exacte",
+    "switchToSlot": "Revenir au créneau"
+  },
+  "deliveries": {
+    "title": "Livraisons",
+    "subtitle": "Commandes par date de livraison",
+    "today": "Aujourd'hui",
+    "period": "Période",
+    "all": "Tout",
+    "from": "Du",
+    "to": "Au",
+    "showingAll": "Toutes les livraisons",
+    "noDeliveries": "Aucune livraison trouvée.",
+    "deliveryDate": "Date de livraison",
+    "allDates": "Toutes les dates",
+    "pendingDelivery": "À livrer",
+    "delivered": "Livré"
+  },
+  "invoices": {
+    "title": "Factures",
+    "subtitle": "Suivi et export des factures",
+    "new": "Créer facture",
+    "status": {
+      "draft": "Brouillon",
+      "sent": "Envoyée",
+      "paid": "Payée"
+    },
+    "fields": {
+      "invoiceNumber": "N° facture",
+      "order": "Commande",
+      "customer": "Client",
+      "issueDate": "Date de facture",
+      "dueDate": "Date d'échéance",
+      "subtotal": "Sous-total HTVA",
+      "vat": "TVA",
+      "total": "Total TVAC"
+    },
+    "actions": {
+      "markSent": "Marquer comme envoyée",
+      "markPaid": "Marquer comme payée",
+      "email": "Rédiger e-mail",
+      "downloadPdf": "Télécharger PDF",
+      "print": "Imprimer"
+    },
+    "noInvoices": "Aucune facture.",
+    "fromOrder": "De la commande",
+    "vatNumber": "N° TVA",
+    "billingAddress": "Adresse de facturation",
+    "columns": {
+      "description": "Description"
+    },
+    "filters": {
+      "status": "Statut",
+      "allStatuses": "Tous les statuts"
+    }
+  },
+  "prices": {
+    "title": "Prix client",
+    "subtitle": "Prix spéciaux pour ce client",
+    "add": "Ajouter prix",
+    "none": "Aucun prix spécial.",
+    "product": "Produit",
+    "catalogPrice": "Prix catalogue",
+    "customPrice": "Prix client",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "delete": "Supprimer"
+  },
+  "tracking": {
+    "title": "Suivi de commande",
+    "subtitle": "Statut de votre commande",
+    "order": "Commande",
+    "delivery": "Livraison",
+    "status": "Statut",
+    "products": "Produits",
+    "notFound": "Commande introuvable.",
+    "poweredBy": "FAMO Seafood"
+  }
+}

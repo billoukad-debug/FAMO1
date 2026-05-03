@@ -1,0 +1,362 @@
+{
+  "brand": {
+    "name": "FAMO Seafood",
+    "tagline": "Antwerp seafood wholesale operations"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "products": "Products",
+    "orders": "Orders",
+    "deliveries": "Deliveries",
+    "invoices": "Invoices"
+  },
+  "lang": {
+    "label": "Language",
+    "nl": "Dutch",
+    "fr": "French",
+    "en": "English",
+    "short": { "nl": "NL", "fr": "FR", "en": "EN" }
+  },
+  "phase": {
+    "label": "Phase 2",
+    "comingSoon": "Coming in a later phase"
+  },
+  "common": {
+    "search": "Search",
+    "new": "New",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "back": "Back",
+    "loading": "Loading…",
+    "noResults": "No results",
+    "yes": "Yes",
+    "no": "No",
+    "all": "All",
+    "active": "Active",
+    "inactive": "Inactive",
+    "actions": "Actions",
+    "saving": "Saving…",
+    "deleting": "Deleting…",
+    "required": "Required",
+    "optional": "Optional",
+    "notes": "Notes",
+    "details": "Details",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "addNew": "Add new",
+    "openMenu": "Open menu",
+    "deleteConfirm": "Are you sure? This action cannot be undone.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again.",
+    "viewAll": "View all"
+  },
+  "footer": {
+    "antwerp": "Built for an Antwerp wholesaler",
+    "version": "V1 · operations-first"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "What needs your attention right now",
+    "kpis": {
+      "awaitingConfirmation": "Orders awaiting confirmation",
+      "todaysDeliveries": "Today's deliveries",
+      "delayed": "Delayed or problem orders",
+      "invoicesPending": "Invoices to generate"
+    },
+    "recent": "Recent orders",
+    "quickLinks": "Quick links",
+    "empty": "Live data appears here once orders start flowing.",
+    "quickActions": {
+      "newOrder": "Quickly create a new order",
+      "deliveriesToday": "deliveries today",
+      "checkDeliveries": "Check today's deliveries",
+      "awaitingPayment": "invoices awaiting payment",
+      "allPaid": "All invoices paid"
+    }
+  },
+  "customers": {
+    "title": "Customers",
+    "subtitle": "Companies, contacts and delivery addresses",
+    "new": "New customer",
+    "edit": "Edit customer",
+    "fields": {
+      "companyName": "Company name",
+      "vatNumber": "VAT number",
+      "email": "Email",
+      "phone": "Phone",
+      "preferredLanguage": "Preferred language",
+      "paymentTerms": "Payment terms",
+      "internalNotes": "Internal notes",
+      "defaultDeliveryDays": "Default delivery days",
+      "active": "Active customer",
+      "paymentTermsPlaceholder": "Choose payment option",
+      "primaryCity": "City"
+    },
+    "table": {
+      "company": "Company",
+      "city": "City",
+      "lang": "Lang",
+      "delivery": "Delivery",
+      "contacts": "Contacts",
+      "addresses": "Addresses",
+      "status": "Status"
+    },
+    "filters": {
+      "language": "Language",
+      "status": "Status",
+      "searchPlaceholder": "Search company, email, VAT, phone…"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "billing": "Billing address",
+      "delivery": "Delivery addresses",
+      "noBilling": "No billing address yet.",
+      "noDelivery": "No delivery addresses yet.",
+      "addBilling": "Add billing address",
+      "addDelivery": "Add delivery address",
+      "label": "Label",
+      "kind": "Type",
+      "kindBilling": "Billing",
+      "kindDelivery": "Delivery",
+      "line1": "Address line 1",
+      "line2": "Address line 2",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "isDefault": "Default address"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "none": "No contacts yet.",
+      "add": "Add contact",
+      "name": "Name",
+      "role": "Role",
+      "email": "Email",
+      "phone": "Phone",
+      "isMain": "Main contact"
+    },
+    "paymentOptions": {
+      "direct": "Pay on delivery",
+      "days15": "15 days",
+      "days30": "30 days"
+    },
+    "orderHistory": {
+      "title": "Order history",
+      "placeholder": "Order history will appear here once order capture is built (Phase 3)."
+    },
+    "deliveryDays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
+  },
+  "products": {
+    "title": "Product catalog",
+    "subtitle": "Multilingual seafood catalog with origin and FAO area",
+    "new": "New product",
+    "edit": "Edit product",
+    "fields": {
+      "sku": "SKU",
+      "nameNl": "Name (NL)",
+      "nameFr": "Name (FR)",
+      "nameEn": "Name (EN)",
+      "latinName": "Latin name",
+      "category": "Category",
+      "unitType": "Unit type",
+      "pricePerKg": "Price per kg",
+      "standardBoxWeightKg": "Standard box weight (kg)",
+      "origin": "Origin",
+      "faoArea": "FAO area",
+      "certifications": "Certifications",
+      "vatRate": "VAT rate (%)",
+      "available": "Available for order",
+      "internalNotes": "Internal notes"
+    },
+    "table": {
+      "sku": "SKU",
+      "name": "Name",
+      "category": "Category",
+      "origin": "Origin",
+      "unit": "Unit",
+      "price": "€/kg",
+      "vat": "VAT",
+      "available": "Available"
+    },
+    "filters": {
+      "searchPlaceholder": "Search SKU, name, latin name, origin…",
+      "category": "Category",
+      "availability": "Availability",
+      "availableOnly": "Available only",
+      "all": "All"
+    },
+    "categories": {
+      "fish": "Fish",
+      "shellfish": "Shellfish",
+      "crustacean": "Crustacean",
+      "cephalopod": "Cephalopod",
+      "smoked": "Smoked",
+      "other": "Other"
+    },
+    "units": {
+      "kg": "Kilogram",
+      "piece": "Piece",
+      "box": "Box",
+      "crate": "Crate"
+    },
+    "certificationsHelp": "Comma-separated, e.g. MSC, ASC",
+    "noBoxWeight": "Sold by weight",
+    "available_yes": "Available",
+    "available_no": "Unavailable"
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Log in to continue",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "loggingIn": "Signing in…",
+    "logout": "Sign out",
+    "error": "Invalid username or password."
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Track orders per customer",
+    "new": "New order",
+    "status": {
+      "draft": "Draft",
+      "confirmed": "Confirmed",
+      "preparing": "Preparing",
+      "packed": "Packed",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "invoiced": "Invoiced",
+      "cancelled": "Cancelled"
+    },
+    "fields": {
+      "orderNumber": "Order number",
+      "customer": "Customer",
+      "deliveryAddress": "Delivery address",
+      "deliveryDate": "Delivery date",
+      "deliverySlot": "Delivery slot",
+      "notes": "Notes",
+      "total": "Total excl. VAT",
+      "totalIncl": "Total incl. VAT"
+    },
+    "actions": {
+      "confirm": "Confirm",
+      "markDelivered": "Mark as delivered",
+      "cancel": "Cancel",
+      "generateInvoice": "Generate invoice",
+      "reorder": "Reorder"
+    },
+    "filters": {
+      "searchPlaceholder": "Search order number, customer…",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "date": "Delivery date"
+    },
+    "items": "Products",
+    "addItem": "Add product",
+    "selectProduct": "Choose product",
+    "quantity": "Qty",
+    "weight": "Weight (kg)",
+    "price": "Price/kg",
+    "lineTotal": "Total",
+    "selectCustomer": "Choose customer…",
+    "selectAddress": "Choose delivery address…",
+    "noOrders": "No orders yet.",
+    "noItems": "No products added yet.",
+    "confirmDelete": "Delete this order?",
+    "trackingLink": "Tracking link",
+    "copyLink": "Copy link",
+    "linkCopied": "Copied!",
+    "customerPrice": "Customer price",
+    "priceNote": "Choose a customer first to determine the price.",
+    "priceReadOnly": "Price from customer price list or catalog. To change it, edit the customer file.",
+    "switchToExactTime": "Choose exact time",
+    "switchToSlot": "Back to time slot"
+  },
+  "deliveries": {
+    "title": "Deliveries",
+    "subtitle": "Orders by delivery date",
+    "today": "Today",
+    "period": "Period",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "showingAll": "All deliveries",
+    "noDeliveries": "No deliveries found.",
+    "deliveryDate": "Delivery date",
+    "allDates": "All dates",
+    "pendingDelivery": "To deliver",
+    "delivered": "Delivered"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Track and export invoices",
+    "new": "Create invoice",
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "paid": "Paid"
+    },
+    "fields": {
+      "invoiceNumber": "Invoice number",
+      "order": "Order",
+      "customer": "Customer",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "subtotal": "Subtotal excl. VAT",
+      "vat": "VAT",
+      "total": "Total incl. VAT"
+    },
+    "actions": {
+      "markSent": "Mark as sent",
+      "markPaid": "Mark as paid",
+      "email": "Compose email",
+      "downloadPdf": "Download PDF",
+      "print": "Print"
+    },
+    "noInvoices": "No invoices yet.",
+    "fromOrder": "From order",
+    "vatNumber": "VAT number",
+    "billingAddress": "Billing address",
+    "columns": {
+      "description": "Description"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All statuses"
+    }
+  },
+  "prices": {
+    "title": "Customer prices",
+    "subtitle": "Special prices for this customer",
+    "add": "Add price",
+    "none": "No special prices set.",
+    "product": "Product",
+    "catalogPrice": "Catalog price",
+    "customPrice": "Customer price",
+    "save": "Save prices",
+    "saving": "Saving…",
+    "delete": "Delete"
+  },
+  "tracking": {
+    "title": "Track order",
+    "subtitle": "Status of your order",
+    "order": "Order",
+    "delivery": "Delivery",
+    "status": "Status",
+    "products": "Products",
+    "notFound": "Order not found.",
+    "poweredBy": "FAMO Seafood"
+  }
+}

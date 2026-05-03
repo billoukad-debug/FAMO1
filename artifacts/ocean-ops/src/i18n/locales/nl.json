@@ -1,0 +1,362 @@
+{
+  "brand": {
+    "name": "FAMO Seafood",
+    "tagline": "Antwerpse zeevruchten groothandel"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Klanten",
+    "products": "Producten",
+    "orders": "Bestellingen",
+    "deliveries": "Leveringen",
+    "invoices": "Facturen"
+  },
+  "lang": {
+    "label": "Taal",
+    "nl": "Nederlands",
+    "fr": "Frans",
+    "en": "Engels",
+    "short": { "nl": "NL", "fr": "FR", "en": "EN" }
+  },
+  "phase": {
+    "label": "Fase 2",
+    "comingSoon": "Komt in een latere fase"
+  },
+  "common": {
+    "search": "Zoeken",
+    "new": "Nieuw",
+    "edit": "Bewerken",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "confirm": "Bevestigen",
+    "back": "Terug",
+    "loading": "Laden…",
+    "noResults": "Geen resultaten",
+    "yes": "Ja",
+    "no": "Nee",
+    "all": "Alle",
+    "active": "Actief",
+    "inactive": "Inactief",
+    "actions": "Acties",
+    "saving": "Opslaan…",
+    "deleting": "Verwijderen…",
+    "required": "Verplicht",
+    "optional": "Optioneel",
+    "notes": "Notities",
+    "details": "Details",
+    "createdAt": "Aangemaakt",
+    "updatedAt": "Bijgewerkt",
+    "addNew": "Nieuwe toevoegen",
+    "openMenu": "Menu openen",
+    "deleteConfirm": "Zeker weten? Deze actie kan niet ongedaan gemaakt worden.",
+    "errorTitle": "Er ging iets mis",
+    "errorBody": "Probeer het opnieuw.",
+    "viewAll": "Bekijk alle"
+  },
+  "footer": {
+    "antwerp": "Gebouwd voor een Antwerpse groothandel",
+    "version": "V1 · operations-first"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Wat nu je aandacht vraagt",
+    "kpis": {
+      "awaitingConfirmation": "Bestellingen wachten op bevestiging",
+      "todaysDeliveries": "Leveringen vandaag",
+      "delayed": "Vertraagde of probleem bestellingen",
+      "invoicesPending": "Facturen om te genereren"
+    },
+    "recent": "Recente bestellingen",
+    "quickLinks": "Snelkoppelingen",
+    "empty": "Live data verschijnt hier zodra bestellingen binnenkomen.",
+    "quickActions": {
+      "newOrder": "Snel een nieuwe bestelling aanmaken",
+      "deliveriesToday": "leveringen vandaag",
+      "checkDeliveries": "Bekijk leveringen van vandaag",
+      "awaitingPayment": "facturen wachten op betaling",
+      "allPaid": "Alle facturen zijn betaald"
+    }
+  },
+  "customers": {
+    "title": "Klanten",
+    "subtitle": "Bedrijven, contacten en leveringsadressen",
+    "new": "Nieuwe klant",
+    "edit": "Klant bewerken",
+    "fields": {
+      "companyName": "Bedrijfsnaam",
+      "vatNumber": "BTW-nummer",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "preferredLanguage": "Voorkeurstaal",
+      "paymentTerms": "Betalingsvoorwaarden",
+      "internalNotes": "Interne notities",
+      "defaultDeliveryDays": "Standaard leverdagen",
+      "active": "Actieve klant",
+      "paymentTermsPlaceholder": "Kies betaaloptie",
+      "primaryCity": "Stad"
+    },
+    "table": {
+      "company": "Bedrijf",
+      "city": "Stad",
+      "lang": "Taal",
+      "delivery": "Levering",
+      "contacts": "Contacten",
+      "addresses": "Adressen",
+      "status": "Status"
+    },
+    "filters": {
+      "language": "Taal",
+      "status": "Status",
+      "searchPlaceholder": "Zoek bedrijf, e-mail, BTW, telefoon…"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "billing": "Factuuradres",
+      "delivery": "Leveringsadressen",
+      "noBilling": "Nog geen factuuradres.",
+      "noDelivery": "Nog geen leveringsadressen.",
+      "addBilling": "Factuuradres toevoegen",
+      "addDelivery": "Leveringsadres toevoegen",
+      "label": "Label",
+      "kind": "Type",
+      "kindBilling": "Facturatie",
+      "kindDelivery": "Levering",
+      "line1": "Adresregel 1",
+      "line2": "Adresregel 2",
+      "postalCode": "Postcode",
+      "city": "Stad",
+      "country": "Land",
+      "isDefault": "Standaardadres"
+    },
+    "contacts": {
+      "title": "Contacten",
+      "none": "Nog geen contacten.",
+      "add": "Contact toevoegen",
+      "name": "Naam",
+      "role": "Functie",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "isMain": "Hoofdcontact"
+    },
+    "paymentOptions": {
+      "direct": "Direct betalen",
+      "days15": "15 dagen",
+      "days30": "30 dagen"
+    },
+    "orderHistory": {
+      "title": "Bestellingsgeschiedenis",
+      "placeholder": "Bestellingsgeschiedenis verschijnt hier zodra orderinvoer is gebouwd (Fase 3)."
+    },
+    "deliveryDays": {
+      "mon": "Ma",
+      "tue": "Di",
+      "wed": "Wo",
+      "thu": "Do",
+      "fri": "Vr",
+      "sat": "Za",
+      "sun": "Zo"
+    }
+  },
+  "products": {
+    "title": "Productcatalogus",
+    "subtitle": "Meertalige zeevruchten catalogus met oorsprong en FAO-zone",
+    "new": "Nieuw product",
+    "edit": "Product bewerken",
+    "fields": {
+      "sku": "SKU",
+      "nameNl": "Naam (NL)",
+      "nameFr": "Naam (FR)",
+      "nameEn": "Naam (EN)",
+      "latinName": "Latijnse naam",
+      "category": "Categorie",
+      "unitType": "Eenheid",
+      "pricePerKg": "Prijs per kg",
+      "standardBoxWeightKg": "Standaard kistgewicht (kg)",
+      "origin": "Oorsprong",
+      "faoArea": "FAO-zone",
+      "certifications": "Certificeringen",
+      "vatRate": "BTW (%)",
+      "available": "Beschikbaar voor bestelling",
+      "internalNotes": "Interne notities"
+    },
+    "table": {
+      "sku": "SKU",
+      "name": "Naam",
+      "category": "Categorie",
+      "origin": "Oorsprong",
+      "unit": "Eenheid",
+      "price": "€/kg",
+      "vat": "BTW",
+      "available": "Beschikbaar"
+    },
+    "filters": {
+      "searchPlaceholder": "Zoek SKU, naam, latijnse naam, oorsprong…",
+      "category": "Categorie",
+      "availability": "Beschikbaarheid",
+      "availableOnly": "Alleen beschikbaar",
+      "all": "Alle"
+    },
+    "categories": {
+      "fish": "Vis",
+      "shellfish": "Schaal- en schelpdieren",
+      "crustacean": "Schaaldieren",
+      "cephalopod": "Inktvissen",
+      "smoked": "Gerookt",
+      "other": "Andere"
+    },
+    "units": {
+      "kg": "Kilogram",
+      "piece": "Stuk",
+      "box": "Doos",
+      "crate": "Kist"
+    },
+    "certificationsHelp": "Komma-gescheiden, bijv. MSC, ASC",
+    "noBoxWeight": "Verkocht per gewicht",
+    "available_yes": "Beschikbaar",
+    "available_no": "Niet beschikbaar"
+  },
+  "auth": {
+    "title": "Aanmelden",
+    "subtitle": "Log in om verder te gaan",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "submit": "Aanmelden",
+    "loggingIn": "Aanmelden…",
+    "logout": "Afmelden",
+    "error": "Ongeldige gebruikersnaam of wachtwoord."
+  },
+  "orders": {
+    "title": "Bestellingen",
+    "subtitle": "Bestellingen per klant opvolgen",
+    "new": "Nieuwe bestelling",
+    "status": {
+      "draft": "Concept",
+      "confirmed": "Bevestigd",
+      "preparing": "In voorbereiding",
+      "packed": "Verpakt",
+      "out_for_delivery": "Onderweg",
+      "delivered": "Geleverd",
+      "invoiced": "Gefactureerd",
+      "cancelled": "Geannuleerd"
+    },
+    "fields": {
+      "orderNumber": "Bestelnummer",
+      "customer": "Klant",
+      "deliveryAddress": "Leveringsadres",
+      "deliveryDate": "Leverdatum",
+      "deliverySlot": "Leveringstijdslot",
+      "notes": "Notities",
+      "total": "Totaal excl. BTW",
+      "totalIncl": "Totaal incl. BTW"
+    },
+    "actions": {
+      "confirm": "Bevestigen",
+      "markDelivered": "Markeer als geleverd",
+      "cancel": "Annuleren",
+      "generateInvoice": "Factuur aanmaken",
+      "reorder": "Opnieuw bestellen"
+    },
+    "filters": {
+      "searchPlaceholder": "Zoek bestelnummer, klant…",
+      "status": "Status",
+      "allStatuses": "Alle statussen",
+      "date": "Leverdatum"
+    },
+    "items": "Producten",
+    "addItem": "Product toevoegen",
+    "selectProduct": "Kies product",
+    "quantity": "Aantal",
+    "weight": "Gew. (kg)",
+    "price": "Prijs/kg",
+    "lineTotal": "Totaal",
+    "selectCustomer": "Kies klant…",
+    "selectAddress": "Kies leveringsadres…",
+    "noOrders": "Nog geen bestellingen.",
+    "noItems": "Nog geen producten toegevoegd.",
+    "confirmDelete": "Bestelling verwijderen?",
+    "trackingLink": "Traceerlink",
+    "copyLink": "Link kopiëren",
+    "linkCopied": "Gekopieerd!",
+    "customerPrice": "Klantprijs",
+    "priceNote": "Kies eerst een klant om de prijs te bepalen.",
+    "priceReadOnly": "Prijs via klantenprijs of catalogus. Aanpassen? Ga naar de klantenfiche.",
+    "switchToExactTime": "Exact tijdstip kiezen",
+    "switchToSlot": "Terug naar tijdslot"
+  },
+  "deliveries": {
+    "title": "Leveringen",
+    "subtitle": "Bestellingen per leveringsdatum",
+    "today": "Vandaag",
+    "period": "Periode",
+    "all": "Alle",
+    "from": "Van",
+    "to": "Tot",
+    "showingAll": "Alle leveringen",
+    "noDeliveries": "Geen leveringen gevonden.",
+    "deliveryDate": "Leveringsdatum",
+    "allDates": "Alle datums",
+    "pendingDelivery": "Te leveren",
+    "delivered": "Geleverd"
+  },
+  "invoices": {
+    "title": "Facturen",
+    "subtitle": "Facturen opvolgen en exporteren",
+    "new": "Factuur aanmaken",
+    "status": {
+      "draft": "Concept",
+      "sent": "Verzonden",
+      "paid": "Betaald"
+    },
+    "fields": {
+      "invoiceNumber": "Factuurnummer",
+      "order": "Bestelling",
+      "customer": "Klant",
+      "issueDate": "Factuurdatum",
+      "dueDate": "Vervaldatum",
+      "subtotal": "Subtotaal excl. BTW",
+      "vat": "BTW",
+      "total": "Totaal incl. BTW"
+    },
+    "actions": {
+      "markSent": "Markeer als verzonden",
+      "markPaid": "Markeer als betaald",
+      "email": "E-mail opstellen",
+      "downloadPdf": "PDF downloaden",
+      "print": "Afdrukken"
+    },
+    "noInvoices": "Nog geen facturen.",
+    "fromOrder": "Van bestelling",
+    "vatNumber": "BTW-nummer",
+    "billingAddress": "Factuuradres",
+    "columns": {
+      "description": "Omschrijving"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "Alle statussen"
+    }
+  },
+  "prices": {
+    "title": "Klantenprijzen",
+    "subtitle": "Speciale prijzen voor deze klant",
+    "add": "Prijs toevoegen",
+    "none": "Geen speciale prijzen.",
+    "product": "Product",
+    "catalogPrice": "Catalogusprijs",
+    "customPrice": "Klantprijs",
+    "save": "Prijzen opslaan",
+    "saving": "Opslaan…",
+    "delete": "Verwijderen"
+  },
+  "tracking": {
+    "title": "Bestelling opvolgen",
+    "subtitle": "Status van uw bestelling",
+    "order": "Bestelling",
+    "delivery": "Levering",
+    "status": "Status",
+    "products": "Producten",
+    "notFound": "Bestelling niet gevonden.",
+    "poweredBy": "FAMO Seafood"
+  }
+}
